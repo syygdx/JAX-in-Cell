@@ -76,6 +76,14 @@ JAX-in-Cell can run in CPUs, GPUs and TPUs, has autodifferentiation and just-in-
 
 Currently, it evolves particles using the non-relativisic Lorentz force $\mathbf F = q (\mathbf E + \mathbf v \times \mathbf B)$, and evolves the electric $\mathbf E$ and magnetic $\mathbf B$ field using Maxwell's equations.
 
+The development branch also provides `Simulation3D3V`, a GPU-first 3D3V
+electromagnetic path. It uses periodic spectral Maxwell updates, CIC
+deposit/gather, a Boris particle pusher, and per-step divergence projections so
+that Gauss' law and `div(B) = 0` remain satisfied. The original `Simulation`
+class remains available for existing 1D3V workloads. See
+[`docs/3d3v.md`](docs/3d3v.md) and
+[`examples/three_dimensional_two_stream.py`](examples/three_dimensional_two_stream.py).
+
 Plenty of examples are provided in the `examples` folder, and the documentation can be found in [Read the Docs](https://jax-in-cell.readthedocs.io/).
 
 ---
